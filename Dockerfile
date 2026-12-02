@@ -1,7 +1,7 @@
 ARG BASE_IMAGE=alpine
 
 
-FROM golang:1-bookworm AS builder
+FROM golang:1.27-bookworm AS builder
 
 ARG VERSION=HEAD
 ARG COMMIT=UNKNOWN
