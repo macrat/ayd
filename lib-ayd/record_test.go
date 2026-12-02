@@ -119,7 +119,7 @@ func TestRecord(t *testing.T) {
 		},
 		{
 			String: `{"time":"2021-01-02T15:04:05+09:00", "status":"HEALTHY", "latency":123abc, "target":"ping:example.com", "message":"hello world"}`,
-			Error:  "invalid record: json: float unexpected end of JSON input",
+			Error:  "invalid record: invalid character 'a' after object key:value pair",
 		},
 		{
 			String: `{"time":"2021/01/02 15:04:05", "status":"HEALTHY", "latency":123.456, "target":"ping:example.com", "message":"hello world"}`,
