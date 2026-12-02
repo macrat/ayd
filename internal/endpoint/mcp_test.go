@@ -895,8 +895,13 @@ func TestMCP_connection(t *testing.T) {
 				}
 			}
 
-			if err := sess.Ping(t.Context(), nil); err != nil {
-				t.Fatalf("failed to ping MCP server: %v", err)
+			// The MCP 2026-07-28 revision removed ping, so list tools to confirm that the session works.
+			tools, err := sess.ListTools(t.Context(), nil)
+			if err != nil {
+				t.Fatalf("failed to list tools: %v", err)
+			}
+			if len(tools.Tools) == 0 {
+				t.Errorf("no tools listed")
 			}
 		})
 	}
