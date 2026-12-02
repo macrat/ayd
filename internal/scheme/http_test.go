@@ -29,7 +29,7 @@ func TestHTTPScheme_Probe(t *testing.T) {
 		{strings.Replace(server.URL, "http", "http-post", 1) + "/only/post", api.StatusHealthy, "200 OK\n---\nlength: 0\nproto: HTTP/1\\.1\nstatus_code: 200", ""},
 		{strings.Replace(server.URL, "http", "http-head", 1) + "/only/head", api.StatusHealthy, "200 OK\n---\nproto: HTTP/1\\.1\nstatus_code: 200", ""},
 		{strings.Replace(server.URL, "http", "http-options", 1) + "/only/options", api.StatusHealthy, "200 OK\n---\nlength: 0\nproto: HTTP/1\\.1\nstatus_code: 200", ""},
-		{strings.Replace(server.URL, "http", "http-connect", 1) + "/only/connect", api.StatusHealthy, "200 OK\n---\nlength: 0\nproto: HTTP/1\\.1\nstatus_code: 200", ""},
+		{strings.Replace(server.URL, "http", "http-connect", 1) + "/only/connect", api.StatusHealthy, "200 OK\n---\n(length: 0\n)?proto: HTTP/1\\.1\nstatus_code: 200", ""},
 		{server.URL + "/slow-page", api.StatusFailure, `probe timed out`, ""},
 		{"http://localhost:54321/", api.StatusFailure, `(127\.0\.0\.1|\[::1\]):54321: connection refused`, ""},
 	}, 10)

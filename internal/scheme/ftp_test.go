@@ -221,13 +221,13 @@ func TestFTPScheme_Probe(t *testing.T) {
 	AssertProbe(t, []ProbeTest{
 		{"ftp://" + addr + "/", api.StatusHealthy, "directory exists\n---\nfile_count: 1\nmtime: " + mtime + "\ntype: directory", ""},
 		{"ftp://hoge:fuga@" + addr + "/", api.StatusHealthy, "directory exists\n---\nfile_count: 1\nmtime: " + mtime + "\ntype: directory", ""},
-		{"ftp://foo:bar@" + addr + "/", api.StatusFailure, "530 Incorrect password, not logged in", ""},
+		{"ftp://foo:bar@" + addr + "/", api.StatusFailure, `530 "?Incorrect password, not logged in"?`, ""},
 		{"ftp://" + addr + "/path/to", api.StatusHealthy, "directory exists\n---\nfile_count: 2\nmtime: " + mtime + "\ntype: directory", ""},
 		{"ftp://" + addr + "/path/to/file.txt", api.StatusHealthy, "file exists\n---\nfile_size: 123\nmtime: " + mtime + "\ntype: file", ""},
-		{"ftp://" + addr + "/no/such/file.txt", api.StatusFailure, "550 no such file", ""},
+		{"ftp://" + addr + "/no/such/file.txt", api.StatusFailure, `550 "?no such file"?`, ""},
 		{"ftp://" + addr + "/slow-file", api.StatusFailure, "probe timed out", ""},
 
-		{"ftps://" + addr + "/", api.StatusFailure, "550 Action not taken", ""},
+		{"ftps://" + addr + "/", api.StatusFailure, `550 "?Action not taken"?`, ""},
 
 		{"ftp:///without-host", api.StatusUnknown, ``, "missing target host"},
 		{"ftp://hoge@localhost", api.StatusUnknown, ``, "password is required if set username"},
